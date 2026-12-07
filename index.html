@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Op. Dr. Çağrı Turgut - Konyaaltı, Antalya Ortopedi ve Travmatoloji Uzmanı. Online randevu talebi, uzmanlık alanları, adres ve iletişim bilgileri.">
+    <title>Op. Dr. Çağrı Turgut | Ortopedi ve Travmatoloji - Konyaaltı / Antalya</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter + Playfair Display (for editorial logo typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           TEMA DEĞİŞKENLERİ (Koyu Tema Varsayılan / Beyaz Tema)
+           ===================================================================== */
+        :root,
+        [data-theme="dark"] {
+            --bg-page: #0b0b0c;
+            --bg-header: #000000;
+            --bg-footer: #000000;
+            --bg-surface: #141416;
+            --bg-elevated: #1c1c20;
+            --text-main: #f5f5f5;
+            --text-muted: #a1a1aa;
+            --gold: #d8b464;
+            --gold-hover: #e5c67b;
+            --gold-soft: rgba(216, 180, 100, 0.14);
+            --border-gold: rgba(216, 180, 100, 0.28);
+            --border-subtle: #26262b;
+            --input-bg: #0e0e10;
+            --preview-bg: #0b0b0c;
+            --logo-plate-bg: #000000;
+            --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        [data-theme="light"] {
+            --bg-page: #f8f7f4;
+            --bg-header: #ffffff;
+            --bg-footer: #ffffff;
+            --bg-surface: #ffffff;
+            --bg-elevated: #f3f1ec;
+            --text-main: #1a1a1a;
+            --text-muted: #52525b;
+            --gold: #b8913a;
+            --gold-hover: #c9a24b;
+            --gold-soft: rgba(184, 145, 58, 0.12);
+            --border-gold: rgba(184, 145, 58, 0.32);
+            --border-subtle: #e5e2da;
+            --input-bg: #faf9f6;
+            --preview-bg: #f5f3ee;
+            --logo-plate-bg: #ffffff;
+            --shadow-card: 0 14px 32px rgba(26, 26, 26, 0.06);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .theme-header {
+            background-color: var(--bg-header);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .theme-footer {
+            background-color: var(--bg-footer);
+            border-top: 1px solid var(--border-gold);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .theme-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-gold);
+            box-shadow: var(--shadow-card);
+            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .theme-elevated {
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .theme-input {
+            background-color: var(--input-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            transition: border-color 0.2s ease, background-color 0.25s ease;
+        }
+
+        .theme-input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .theme-muted {
+            color: var(--text-muted);
+        }
+
+        .theme-gold {
+            color: var(--gold);
+        }
+
+        .theme-gold-bg {
+            background-color: var(--gold);
+            color: #09090b;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .theme-gold-bg:hover {
+            background-color: var(--gold-hover);
+        }
+
+        .theme-gold-soft {
+            background-color: var(--gold-soft);
+            color: var(--gold);
+            border: 1px solid var(--border-gold);
+        }
+
+        .theme-preview {
+            background-color: var(--preview-bg);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-main);
+        }
+
+        .theme-divider {
+            border-color: var(--border-gold);
+        }
+
+        /* =====================================================================
+           GERÇEK LOGO GÖRSELİ (1:1 KARE LOGOLAR İÇİN DİKDÖRTGEN KIRPMA)
+           ===================================================================== */
+        .logo-frame {
+            width: 205px;
+            height: 76px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            background-color: var(--logo-plate-bg);
+            flex-shrink: 0;
+            transition: background-color 0.25s ease;
+        }
+
+        .logo-frame--footer {
+            width: 185px;
+            height: 70px;
+        }
+
+        @media (max-width: 639px) {
+            .logo-frame {
+                width: 165px;
+                height: 62px;
+            }
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 42%;
+            display: block;
+        }
+
+        /* Temaya göre doğru logo dosyasını göster */
+        [data-theme="dark"] .logo-img--light {
+            display: none !important;
+        }
+
+        [data-theme="light"] .logo-img--dark {
+            display: none !important;
+        }
+
+        .logo-fallback-text {
+            display: none;
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            line-height: 1.15;
+            color: var(--gold);
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+
+        .logo-frame--footer .logo-fallback-text {
+            font-size: 1.125rem;
+        }
+
+        .logo-frame.is-fallback .logo-img {
+            display: none !important;
+        }
+
+        .logo-frame.is-fallback .logo-fallback-text {
+            display: block;
+        }
+    </style>
+</head>
+<body id="top" class="antialiased min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- =====================================================================
+         1. YAPIŞKAN ÜST MENÜ (STICKY HEADER)
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 theme-header">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between min-h-[70px] sm:min-h-[84px] py-1 gap-2">
+
+                <!-- Sol: Gerçek Logo Görselleri (Koyu Tema: logo-dark.png | Beyaz Tema: logo-light.png) -->
+                <a href="#top" class="logo-frame focus:outline-none" aria-label="Op. Dr. Çağrı Turgut Ana Sayfa">
+                    <img
+                        src="logo-dark.png"
+                        alt="Op. Dr. Çağrı Turgut Logo"
+                        class="logo-img logo-img--dark"
+                        onerror="handleLogoError(this)"
+                    >
+                    <img
+                        src="logo-light.png"
+                        alt="Op. Dr. Çağrı Turgut Logo"
+                        class="logo-img logo-img--light"
+                        onerror="handleLogoError(this)"
+                    >
+                    <span class="logo-fallback-text">Op. Dr. Çağrı Turgut</span>
+                </a>
+
+                <!-- Orta: Masaüstü Hızlı Gezinme -->
+                <nav class="hidden lg:flex items-center gap-7" aria-label="Ana Menü">
+                    <a href="#hakkinda" class="text-sm font-semibold hover:opacity-75 transition">Hakkında</a>
+                    <a href="#uzmanliklar" class="text-sm font-semibold hover:opacity-75 transition">Uzmanlık Alanları</a>
+                    <a href="#randevu" class="text-sm font-semibold hover:opacity-75 transition">Randevu Al</a>
+                    <a href="#iletisim" class="text-sm font-semibold hover:opacity-75 transition">İletişim</a>
+                </nav>
+
+                <!-- Sağ Üst: Koyu/Açık Tema Butonu + 3 Çizgili Hamburger Menü Butonu -->
+                <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+                    <!-- Koyu / Açık Tema Geçiş Butonu -->
+                    <button
+                        type="button"
+                        id="themeToggleBtn"
+                        aria-label="Koyu veya Beyaz Temaya Geç"
+                        class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold theme-elevated hover:opacity-90 transition cursor-pointer whitespace-nowrap"
+                    >
+                        <!-- Güneş İkonu (Koyu temadayken Beyaz Temaya geçmek için görünür) -->
+                        <svg id="sunIcon" class="w-4 h-4 theme-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <!-- Ay İkonu (Beyaz temadayken Koyu Temaya geçmek için görünür) -->
+                        <svg id="moonIcon" class="w-4 h-4 theme-gold shrink-0 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                        <span id="themeToggleLabel">Beyaz Tema</span>
+                    </button>
+
+                    <!-- 3 Çizgili Hamburger Menü Butonu (☰) -->
+                    <button
+                        type="button"
+                        id="hamburgerBtn"
+                        aria-label="Menüyü Aç veya Kapat"
+                        aria-expanded="false"
+                        aria-controls="navDrawer"
+                        class="p-2 sm:p-2.5 rounded-xl theme-elevated theme-gold hover:opacity-90 transition cursor-pointer shrink-0"
+                    >
+                        <svg id="hamburgerOpenIcon" class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="hamburgerCloseIcon" class="w-5 h-5 sm:w-6 sm:h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Açılır Gezinme Çekmecesi (Slide-down Navigation Drawer) -->
+        <div id="navDrawer" class="hidden border-t theme-divider theme-card">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <div class="flex flex-col sm:flex-row gap-2 sm:gap-5">
+                    <a href="#randevu" class="drawer-link px-3.5 py-2.5 rounded-xl text-sm font-semibold theme-elevated sm:bg-transparent sm:border-0 hover:opacity-80 transition">Randevu Al</a>
+                    <a href="#hakkinda" class="drawer-link px-3.5 py-2.5 rounded-xl text-sm font-semibold theme-elevated sm:bg-transparent sm:border-0 hover:opacity-80 transition">Hakkında</a>
+                    <a href="#uzmanliklar" class="drawer-link px-3.5 py-2.5 rounded-xl text-sm font-semibold theme-elevated sm:bg-transparent sm:border-0 hover:opacity-80 transition">Uzmanlık Alanları</a>
+                    <a href="#iletisim" class="drawer-link px-3.5 py-2.5 rounded-xl text-sm font-semibold theme-elevated sm:bg-transparent sm:border-0 hover:opacity-80 transition">İletişim</a>
+                </div>
+                <a href="tel:05526778963" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold theme-gold-bg">
+                    <span>Ara: 0552 677 89 63</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         BİLDİRİM KUTUSU (alert() yerine)
+         ===================================================================== -->
+    <div id="toastBox" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm w-[calc(100%-2.5rem)] theme-card px-4 py-3.5 rounded-2xl items-start gap-3">
+        <span id="toastDot" class="w-2.5 h-2.5 mt-1.5 rounded-full bg-[#d4af5a] shrink-0"></span>
+        <p id="toastMessage" class="text-xs sm:text-sm leading-relaxed flex-1"></p>
+        <button type="button" id="closeToastBtn" aria-label="Kapat" class="theme-muted hover:opacity-100 text-xs font-bold px-1 cursor-pointer">✕</button>
+    </div>
+
+    <main class="flex-1">
+        <!-- =================================================================
+             2. HERO & CANLI WHATSAPP ÖNİZLEMELİ RANDEVU FORMU (#randevu)
+             ================================================================= -->
+        <section id="randevu" class="py-10 sm:py-16 border-b theme-divider">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+                    <!-- Sol Kolon: Hero Tanıtımı + Bilgi Kartları + Canlı WhatsApp Mesaj Önizleme -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="space-y-4">
+                            <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide theme-gold-soft">
+                                Ortopedi ve Travmatoloji Uzmanı • Konyaaltı / Antalya
+                            </span>
+                            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                                Op. Dr. Çağrı Turgut <span class="theme-gold block mt-1">Randevu Sistemi</span>
+                            </h1>
+                            <p class="text-sm sm:text-base theme-muted leading-relaxed">
+                                Eklem rahatsızlıkları, spor yaralanmaları, travmatoloji ve kas-iskelet sistemi değerlendirmeleri için randevu talebinizi oluşturun; mesajınız doğrudan klinik WhatsApp hattımıza hazırlansın.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div class="theme-elevated rounded-2xl p-4 flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl theme-gold-soft flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs theme-muted">Klinik Konumu</p>
+                                    <p class="text-sm font-bold">Gürsu Mah., Konyaaltı</p>
+                                </div>
+                            </div>
+
+                            <div class="theme-elevated rounded-2xl p-4 flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl theme-gold-soft flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="text-xs theme-muted">Randevu &amp; WhatsApp</p>
+                                    <a href="tel:05526778963" class="text-sm font-bold theme-gold hover:underline">0552 677 89 63</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Canlı WhatsApp Mesaj Önizleme Kutusu -->
+                        <div class="theme-card rounded-3xl p-5 sm:p-6 space-y-3.5">
+                            <div class="flex items-center justify-between gap-2 pb-3 border-b theme-divider">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                    <h2 class="text-xs sm:text-sm font-bold theme-gold">Canlı WhatsApp Randevu Önizlemesi</h2>
+                                </div>
+                                <button type="button" id="copyMsgBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold theme-elevated hover:opacity-85 transition cursor-pointer">
+                                    Kopyala
+                                </button>
+                            </div>
+                            <pre id="whatsappPreview" class="theme-preview rounded-2xl p-4 text-xs sm:text-sm whitespace-pre-wrap font-sans leading-relaxed"></pre>
+                            <div class="flex items-center justify-between text-xs theme-muted">
+                                <span>Gönderim Hedefi: <strong class="theme-gold">+90 552 677 89 63</strong></span>
+                                <span>Anlık güncellenir</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sağ Kolon: Randevu Formu -->
+                    <div class="lg:col-span-6 theme-card rounded-3xl p-6 sm:p-8">
+                        <div class="pb-5 mb-6 border-b theme-divider">
+                            <span class="text-xs font-bold uppercase tracking-widest theme-gold">Online Randevu</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Randevu Talebi Oluştur</h2>
+                            <p class="text-xs sm:text-sm theme-muted mt-1">
+                                Aşağıdaki alanları doldurun; randevu mesajınız WhatsApp üzerinden doğrudan iletilmek üzere hazırlanır.
+                            </p>
+                        </div>
+
+                        <form id="appointmentForm" novalidate class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="patientName" class="block text-xs sm:text-sm font-semibold mb-1.5">
+                                        Ad Soyad <span class="text-rose-500">*</span>
+                                    </label>
+                                    <input type="text" id="patientName" placeholder="Örn: Mehmet Kaya" required class="w-full px-4 py-3 rounded-xl text-sm theme-input">
+                                    <p id="errName" class="hidden text-xs text-rose-500 mt-1">Lütfen adınızı ve soyadınızı giriniz.</p>
+                                </div>
+
+                                <div>
+                                    <label for="patientPhone" class="block text-xs sm:text-sm font-semibold mb-1.5">
+                                        Telefon <span class="text-rose-500">*</span>
+                                    </label>
+                                    <input type="tel" id="patientPhone" placeholder="05XX XXX XX XX" required class="w-full px-4 py-3 rounded-xl text-sm theme-input">
+                                    <p id="errPhone" class="hidden text-xs text-rose-500 mt-1">Lütfen geçerli bir telefon numarası giriniz.</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="serviceType" class="block text-xs sm:text-sm font-semibold mb-1.5">
+                                    Muayene / Başvuru Konusu <span class="text-rose-500">*</span>
+                                </label>
+                                    <select id="serviceType" class="w-full px-4 py-3 rounded-xl text-sm font-medium theme-input">
+                                    <option value="Artroskopi ve Spor Yaralanmaları">Artroskopi ve Spor Yaralanmaları</option>
+                                    <option value="Diz ve Kalça Protez Cerrahisi">Diz ve Kalça Protez Cerrahisi</option>
+                                    <option value="Travmatoloji ve Kırık Tedavisi">Travmatoloji ve Kırık Tedavisi</option>
+                                    <option value="Omuz ve Dirsek Cerrahisi">Omuz ve Dirsek Cerrahisi</option>
+                                    <option value="El ve Ayak Bileği Sağlığı">El ve Ayak Bileği Sağlığı</option>
+                                    <option value="Eklem Koruyucu Tedaviler">Eklem Koruyucu Tedaviler</option>
+                                    <option value="Genel Ortopedi Muayenesi / Kontrol">Genel Ortopedi Muayenesi / Kontrol</option>
+                                </select>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="appDate" class="block text-xs sm:text-sm font-semibold mb-1.5">
+                                        Tarih <span class="text-rose-500">*</span>
+                                    </label>
+                                    <input type="date" id="appDate" required class="w-full px-4 py-3 rounded-xl text-sm theme-input">
+                                    <p id="errDate" class="hidden text-xs text-rose-500 mt-1">Lütfen bugün veya ileri bir tarih seçiniz.</p>
+                                </div>
+
+                                <div>
+                                    <label for="appTime" class="block text-xs sm:text-sm font-semibold mb-1.5">
+                                        Zaman Dilimi <span class="text-rose-500">*</span>
+                                    </label>
+                                    <select id="appTime" class="w-full px-4 py-3 rounded-xl text-sm font-medium theme-input">
+                                        <option value="Sabah (09:00 - 12:30)">Sabah (09:00 - 12:30)</option>
+                                        <option value="Öğleden Sonra (13:30 - 18:00)">Öğleden Sonra (13:30 - 18:00)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="notes" class="block text-xs sm:text-sm font-semibold mb-1.5">
+                                    Not
+                                </label>
+                                <textarea id="notes" rows="2" placeholder="Varsa tetkik/MR bilgisi veya eklemek istediğiniz not..." class="w-full px-4 py-2.5 rounded-xl text-sm theme-input resize-none"></textarea>
+                            </div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                                <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl text-sm sm:text-base font-bold text-white bg-[#16a34a] hover:bg-[#15803d] shadow-lg transition cursor-pointer">
+                                    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.375c1.469.797 3.109 1.219 4.766 1.219 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.984-9.969-9.984zm5.813 14.125c-.25.703-1.438 1.344-1.984 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.734-.641-3.063-1.328-5.063-4.422-5.219-4.625-.156-.203-1.25-1.656-1.25-3.156s.797-2.25 1.078-2.547c.281-.297.625-.375.828-.375s.406.016.594.016c.188 0 .453-.078.703.531.25.625.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.328-.313.516-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.797.844 2.109 1 .313.156.516.234.594.375.078.141.078.813-.172 1.516z"/>
+                                    </svg>
+                                    <span>WhatsApp ile Randevu Gönder</span>
+                                </button>
+                                <button type="button" id="clearFormBtn" class="px-4 py-3.5 rounded-xl text-xs sm:text-sm font-semibold theme-elevated hover:opacity-85 transition cursor-pointer">
+                                    Temizle
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             3. HAKKINDA BÖLÜMÜ (#hakkinda)
+             ================================================================= -->
+        <section id="hakkinda" class="py-12 sm:py-16 border-b theme-divider">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="theme-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest theme-gold">Hakkında</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">
+                            Ortopedi ve Travmatolojide Planlı ve Bilimsel Yaklaşım
+                        </h2>
+                        <p class="text-sm sm:text-base theme-muted leading-relaxed">
+                            Op. Dr. Çağrı Turgut kliniği olarak Konyaaltı / Antalya'da kas ve iskelet sistemi hastalıklarının tanı, tedavi ve rehabilitasyon süreçlerinde hastalarımıza kapsamlı hizmet sunmaktayız. Her hastanın klinik bulgularını, görüntüleme tetkiklerini ve günlük yaşam beklentilerini birlikte ele alarak en uygun tedavi seçeneğini planlıyoruz.
+                        </p>
+                        <p class="text-sm sm:text-base theme-muted leading-relaxed">
+                            Spor yaralanmalarından ileri eklem kireçlenmelerine, kırık ve travma yönetiminden eklem koruyucu uygulamalara kadar tüm aşamalarda açık iletişim ve düzenli takip önceliğimizdir.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 grid grid-cols-1 gap-3.5">
+                        <div class="theme-elevated rounded-2xl p-4">
+                            <p class="text-xs font-bold uppercase tracking-wider theme-gold">Kişiye Özel Planlama</p>
+                            <p class="text-sm theme-muted mt-1">Cerrahi ve cerrahi dışı seçeneklerin hastaya en uygun şekilde değerlendirilmesi.</p>
+                        </div>
+                        <div class="theme-elevated rounded-2xl p-4">
+                            <p class="text-xs font-bold uppercase tracking-wider theme-gold">Düzenli Kontrol</p>
+                            <p class="text-sm theme-muted mt-1">Tedavi ve iyileşme sürecinde adım adım takip ve bilgilendirme.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. UZMANLIK ALANLARI (6 KART) (#uzmanliklar)
+             ================================================================= -->
+        <section id="uzmanliklar" class="py-12 sm:py-16 border-b theme-divider">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest theme-gold">Uzmanlık Alanları</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-1.5">Muayene ve Tedavi Alanlarımız</h2>
+                    <p class="text-sm sm:text-base theme-muted mt-2">
+                        İlgili alanı seçerek doğrudan randevu formuna başvuru konusu olarak aktarabilirsiniz.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Kart 1 -->
+                    <article class="theme-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1">
+                        <div>
+                            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg theme-gold-soft mb-4">01</span>
+                            <h3 class="text-lg font-bold mb-2">Artroskopi ve Spor Yaralanmaları</h3>
+                            <p class="text-sm theme-muted leading-relaxed">
+                                Menisküs yırtıkları, ön çapraz bağ (ÖÇB) yaralanmaları, eklem içi kıkırdak hasarları ve kapalı artroskopik cerrahi uygulamaları.
+                            </p>
+                        </div>
+                        <button type="button" data-service="Artroskopi ve Spor Yaralanmaları" class="pick-service-btn mt-5 text-left text-xs font-bold theme-gold hover:opacity-80 cursor-pointer">
+                            Randevuda Seç →
+                        </button>
+                    </article>
+
+                    <!-- Kart 2 -->
+                    <article class="theme-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1">
+                        <div>
+                            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg theme-gold-soft mb-4">02</span>
+                            <h3 class="text-lg font-bold mb-2">Diz ve Kalça Protez Cerrahisi</h3>
+                            <p class="text-sm theme-muted leading-relaxed">
+                                İleri evre diz ve kalça eklem kireçlenmelerinde ağrıyı azaltmaya ve hareket kapasitesini artırmaya yönelik protez tedavileri.
+                            </p>
+                        </div>
+                        <button type="button" data-service="Diz ve Kalça Protez Cerrahisi" class="pick-service-btn mt-5 text-left text-xs font-bold theme-gold hover:opacity-80 cursor-pointer">
+                            Randevuda Seç →
+                        </button>
+                    </article>
+
+                    <!-- Kart 3 -->
+                    <article class="theme-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1">
+                        <div>
+                            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg theme-gold-soft mb-4">03</span>
+                            <h3 class="text-lg font-bold mb-2">Travmatoloji ve Kırık Tedavisi</h3>
+                            <p class="text-sm theme-muted leading-relaxed">
+                                Kırık, çıkık ve kas-iskelet travmalarının ortopedik değerlendirmesi, cerrahi/konservatif tedavisi ve kaynama takibi.
+                            </p>
+                        </div>
+                        <button type="button" data-service="Travmatoloji ve Kırık Tedavisi" class="pick-service-btn mt-5 text-left text-xs font-bold theme-gold hover:opacity-80 cursor-pointer">
+                            Randevuda Seç →
+                        </button>
+                    </article>
+
+                    <!-- Kart 4 -->
+                    <article class="theme-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1">
+                        <div>
+                            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg theme-gold-soft mb-4">04</span>
+                            <h3 class="text-lg font-bold mb-2">Omuz ve Dirsek Cerrahisi</h3>
+                            <p class="text-sm theme-muted leading-relaxed">
+                                Rotator manşet sorunları, omuz sıkışması ve instabilitesi ile dirsek bölgesi tendon ve eklem rahatsızlıklarının tedavisi.
+                            </p>
+                        </div>
+                        <button type="button" data-service="Omuz ve Dirsek Cerrahisi" class="pick-service-btn mt-5 text-left text-xs font-bold theme-gold hover:opacity-80 cursor-pointer">
+                            Randevuda Seç →
+                        </button>
+                    </article>
+
+                    <!-- Kart 5 -->
+                    <article class="theme-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1">
+                        <div>
+                            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg theme-gold-soft mb-4">05</span>
+                            <h3 class="text-lg font-bold mb-2">El ve Ayak Bileği Sağlığı</h3>
+                            <p class="text-sm theme-muted leading-relaxed">
+                                Karpal tünel gibi periferik sinir sıkışmaları, tetik parmak, ayak bileği bağ yaralanmaları ve ayak deformitelerinin yönetimi.
+                            </p>
+                        </div>
+                        <button type="button" data-service="El ve Ayak Bileği Sağlığı" class="pick-service-btn mt-5 text-left text-xs font-bold theme-gold hover:opacity-80 cursor-pointer">
+                            Randevuda Seç →
+                        </button>
+                    </article>
+
+                    <!-- Kart 6 -->
+                    <article class="theme-card rounded-2xl p-6 flex flex-col justify-between hover:-translate-y-1">
+                        <div>
+                            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg theme-gold-soft mb-4">06</span>
+                            <h3 class="text-lg font-bold mb-2">Eklem Koruyucu Tedaviler</h3>
+                            <p class="text-sm theme-muted leading-relaxed">
+                                Erken ve orta dönem eklem sorunlarında PRP, viskosüplemantasyon ve uygun klinik endikasyona göre eklem içi enjeksiyonlar.
+                            </p>
+                        </div>
+                        <button type="button" data-service="Eklem Koruyucu Tedaviler" class="pick-service-btn mt-5 text-left text-xs font-bold theme-gold hover:opacity-80 cursor-pointer">
+                            Randevuda Seç →
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             5. İLETİŞİM VE ETKİLEŞİMLİ GOOGLE HARİTA (#iletisim)
+             ================================================================= -->
+        <section id="iletisim" class="py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="theme-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6 space-y-5">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest theme-gold">Adres &amp; İletişim</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Konyaaltı / Antalya Kliniği</h2>
+                        </div>
+
+                        <div class="space-y-4 text-sm sm:text-base">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider theme-gold">Açık Adres</p>
+                                <p class="mt-0.5">
+                                    Gürsu Mah. 326 Sok. Başaran Apt. No: 11 Kat 1 Daire 1, Konyaaltı / Antalya
+                                </p>
+                            </div>
+
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider theme-gold">Telefon</p>
+                                <a href="tel:05526778963" class="font-semibold hover:opacity-80 transition inline-block mt-0.5">
+                                    0552 677 89 63
+                                </a>
+                            </div>
+
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider theme-gold">Çalışma Saatleri</p>
+                                <p class="mt-0.5">Pazartesi - Cumartesi | 09:00 - 18:00</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-1 flex flex-wrap gap-3">
+                            <a href="tel:05526778963" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold theme-gold-bg">
+                                Hemen Ara
+                            </a>
+                            <a href="https://wa.me/905526778963" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#16a34a] hover:bg-[#15803d] transition">
+                                WhatsApp ile İletişim
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Etkileşimli Google Haritalar Yerleşimi -->
+                    <div class="lg:col-span-6">
+                        <div class="rounded-2xl overflow-hidden border theme-divider h-72 sm:h-80 w-full">
+                            <iframe
+                                title="Op. Dr. Çağrı Turgut - Gürsu Mah. 326 Sok. No: 11 Konyaaltı Antalya Harita"
+                                src="https://maps.google.com/maps?q=G%C3%BCrsu%20Mah.%20326%20Sok.%20No:%2011,%20Konyaalt%C4%B1,%20Antalya&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                                class="w-full h-full border-0"
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         6. FOOTER (TEMAYA DUYARLI GERÇEK LOGO + TIBBİ BİLGİLENDİRME + KVKK)
+         ===================================================================== -->
+    <footer class="theme-footer py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-6 border-b theme-divider">
+                <!-- Footer Gerçek Logo Görselleri (Temaya Duyarlı) -->
+                <a href="#top" class="logo-frame logo-frame--footer focus:outline-none" aria-label="Op. Dr. Çağrı Turgut">
+                    <img
+                        src="logo-dark.png"
+                        alt="Op. Dr. Çağrı Turgut Logo"
+                        class="logo-img logo-img--dark"
+                        onerror="handleLogoError(this)"
+                    >
+                    <img
+                        src="logo-light.png"
+                        alt="Op. Dr. Çağrı Turgut Logo"
+                        class="logo-img logo-img--light"
+                        onerror="handleLogoError(this)"
+                    >
+                    <span class="logo-fallback-text">Op. Dr. Çağrı Turgut</span>
+                </a>
+
+                <div class="text-xs sm:text-sm theme-muted md:text-right space-y-1">
+                    <p class="font-semibold" style="color: var(--text-main);">Op. Dr. Çağrı Turgut — Ortopedi ve Travmatoloji Uzmanı</p>
+                    <p>Gürsu Mah. 326 Sok. Başaran Apt. No: 11 Kat 1 Daire 1, Konyaaltı / Antalya</p>
+                    <p>Telefon: <a href="tel:05526778963" class="theme-gold font-semibold">0552 677 89 63</a></p>
+                </div>
+            </div>
+
+            <!-- Tıbbi Bilgilendirme ve KVKK Metni -->
+            <div class="theme-card rounded-2xl p-5 sm:p-6 space-y-2.5">
+                <h2 class="text-sm font-bold theme-gold">Tıbbi Bilgilendirme ve KVKK Aydınlatması</h2>
+                <p class="text-xs theme-muted leading-relaxed">
+                    <strong>Tıbbi Bilgilendirme:</strong> Bu internet sitesinde yer alan içerikler genel bilgilendirme ve randevu talebi oluşturma amaçlıdır; hekim muayenesinin, tıbbi tanının veya tedavinin yerine geçmez. Şikayetlerinize yönelik kesin değerlendirme için hekiminize başvurunuz.
+                </p>
+                <p class="text-xs theme-muted leading-relaxed">
+                    <strong>KVKK Uyarısı:</strong> Randevu formunda girdiğiniz kişisel veriler (ad-soyad, telefon numarası, muayene/başvuru konusu, tercih edilen tarih/zaman dilimi ve not), 6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında yalnızca randevu planlaması ve sizinle iletişime geçilmesi amacıyla kullanılmaktadır.
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs theme-muted">
+                <p>© 2026 Op. Dr. Çağrı Turgut. Tüm hakları saklıdır.</p>
+                <p>Konyaaltı / Antalya</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT: TEMA GEÇİŞİ, LOGO FALLBACK, MENÜ VE WHATSAPP RANDEVU SİSTEMİ
+         ===================================================================== -->
+    <script>
+        /* Logo dosyası henüz klasörde yoksa kırık ikon yerine zarif serif metin yedeğini göster */
+        function handleLogoError(imgEl) {
+            imgEl.setAttribute("data-broken", "true");
+            const frame = imgEl.closest(".logo-frame");
+            if (!frame) return;
+            const currentTheme = document.documentElement.getAttribute("data-theme") || "dark";
+            const isActiveImg =
+                (currentTheme === "dark" && imgEl.classList.contains("logo-img--dark")) ||
+                (currentTheme === "light" && imgEl.classList.contains("logo-img--light"));
+            if (isActiveImg) {
+                frame.classList.add("is-fallback");
+            }
+        }
+
+        function syncLogoFallbacks(theme) {
+            document.querySelectorAll(".logo-frame").forEach(function (frame) {
+                const activeImg = frame.querySelector(theme === "light" ? ".logo-img--light" : ".logo-img--dark");
+                if (activeImg && activeImg.getAttribute("data-broken") === "true") {
+                    frame.classList.add("is-fallback");
+                } else {
+                    frame.classList.remove("is-fallback");
+                }
+            });
+        }
+
+        (function () {
+            const WHATSAPP_PHONE = "905526778963";
+            const THEME_STORAGE_KEY = "cagri_turgut_clinic_theme";
+
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById("themeToggleBtn");
+            const themeToggleLabel = document.getElementById("themeToggleLabel");
+            const sunIcon = document.getElementById("sunIcon");
+            const moonIcon = document.getElementById("moonIcon");
+
+            const hamburgerBtn = document.getElementById("hamburgerBtn");
+            const hamburgerOpenIcon = document.getElementById("hamburgerOpenIcon");
+            const hamburgerCloseIcon = document.getElementById("hamburgerCloseIcon");
+            const navDrawer = document.getElementById("navDrawer");
+
+            const appointmentForm = document.getElementById("appointmentForm");
+            const patientName = document.getElementById("patientName");
+            const patientPhone = document.getElementById("patientPhone");
+            const serviceType = document.getElementById("serviceType");
+            const appDate = document.getElementById("appDate");
+            const appTime = document.getElementById("appTime");
+            const notes = document.getElementById("notes");
+            const whatsappPreview = document.getElementById("whatsappPreview");
+
+            const errName = document.getElementById("errName");
+            const errPhone = document.getElementById("errPhone");
+            const errDate = document.getElementById("errDate");
+
+            const toastBox = document.getElementById("toastBox");
+            const toastMessage = document.getElementById("toastMessage");
+            const toastDot = document.getElementById("toastDot");
+            let toastTimer = null;
+
+            function showToast(msg, variant) {
+                toastMessage.textContent = msg;
+                toastDot.className = "w-2.5 h-2.5 mt-1.5 rounded-full shrink-0 ";
+                if (variant === "error") toastDot.className += "bg-rose-500";
+                else if (variant === "success") toastDot.className += "bg-emerald-500";
+                else toastDot.className += "bg-[#d4af5a]";
+
+                toastBox.classList.remove("hidden");
+                toastBox.classList.add("flex");
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toastBox.classList.add("hidden");
+                    toastBox.classList.remove("flex");
+                }, 3500);
+            }
+
+            document.getElementById("closeToastBtn").addEventListener("click", function () {
+                toastBox.classList.add("hidden");
+                toastBox.classList.remove("flex");
+            });
+
+            /* Koyu / Açık Tema Geçişi */
+            function setTheme(theme) {
+                const isLight = theme === "light";
+                const nextTheme = isLight ? "light" : "dark";
+                htmlEl.setAttribute("data-theme", nextTheme);
+
+                if (isLight) {
+                    themeToggleLabel.textContent = "Koyu Tema";
+                    sunIcon.classList.add("hidden");
+                    moonIcon.classList.remove("hidden");
+                } else {
+                    themeToggleLabel.textContent = "Beyaz Tema";
+                    sunIcon.classList.remove("hidden");
+                    moonIcon.classList.add("hidden");
+                }
+
+                syncLogoFallbacks(nextTheme);
+
+                try {
+                    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+                } catch (err) {
+                    /* depolama erişimi yoksa yoksay */
+                }
+            }
+
+            themeToggleBtn.addEventListener("click", function () {
+                const current = htmlEl.getAttribute("data-theme");
+                setTheme(current === "dark" ? "light" : "dark");
+            });
+
+            /* 3 Çizgili Menü Aç/Kapa */
+            function setDrawer(open) {
+                navDrawer.classList.toggle("hidden", !open);
+                hamburgerOpenIcon.classList.toggle("hidden", open);
+                hamburgerCloseIcon.classList.toggle("hidden", !open);
+                hamburgerBtn.setAttribute("aria-expanded", String(open));
+            }
+
+            hamburgerBtn.addEventListener("click", function () {
+                const currentlyOpen = !navDrawer.classList.contains("hidden");
+                setDrawer(!currentlyOpen);
+            });
+
+            document.querySelectorAll(".drawer-link").forEach(function (link) {
+                link.addEventListener("click", function () {
+                    setDrawer(false);
+                });
+            });
+
+            /* Tarih Biçimlendirme */
+            function formatDateTr(isoStr) {
+                if (!isoStr) return "-";
+                const parts = isoStr.split("-");
+                if (parts.length !== 3) return isoStr;
+                const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+                if (Number.isNaN(dt.getTime())) return isoStr;
+                return dt.toLocaleDateString("tr-TR", {
+                    day: "2-digit",
+                    month: "long",
+                    year: "numeric"
+                });
+            }
+
+            /* Canlı WhatsApp Mesaj Önizlemesi */
+            function refreshPreview() {
+                const nameVal = patientName.value.trim();
+                const phoneVal = patientPhone.value.trim();
+                const serviceVal = serviceType.value;
+                const dateVal = formatDateTr(appDate.value);
+                const timeVal = appTime.value;
+                const noteVal = notes.value.trim();
+
+                const lines = [
+                    "Merhaba, Op. Dr. Çağrı Turgut kliniğinden randevu talebi oluşturmak istiyorum.",
+                    "",
+                    "• Ad Soyad: " + (nameVal || "-"),
+                    "• Telefon: " + (phoneVal || "-"),
+                    "• Başvuru Konusu: " + serviceVal,
+                    "• Tarih: " + dateVal,
+                    "• Zaman Dilimi: " + timeVal
+                ];
+
+                if (noteVal) {
+                    lines.push("• Not: " + noteVal);
+                }
+
+                whatsappPreview.textContent = lines.join("\n");
+            }
+
+            /* Form Doğrulama */
+            function validateInputs() {
+                let ok = true;
+                const phoneDigits = patientPhone.value.replace(/\D/g, "");
+                const minAllowed = appDate.getAttribute("min") || "";
+
+                if (patientName.value.trim().length < 2) {
+                    errName.classList.remove("hidden");
+                    ok = false;
+                } else {
+                    errName.classList.add("hidden");
+                }
+
+                if (phoneDigits.length < 10) {
+                    errPhone.classList.remove("hidden");
+                    ok = false;
+                } else {
+                    errPhone.classList.add("hidden");
+                }
+
+                if (!appDate.value || (minAllowed && appDate.value < minAllowed)) {
+                    errDate.classList.remove("hidden");
+                    ok = false;
+                } else {
+                    errDate.classList.add("hidden");
+                }
+
+                return ok;
+            }
+
+            appointmentForm.addEventListener("submit", function (event) {
+                event.preventDefault();
+                refreshPreview();
+
+                if (!validateInputs()) {
+                    showToast("Lütfen zorunlu alanları (Ad Soyad, Telefon, Tarih) kontrol ediniz.", "error");
+                    return;
+                }
+
+                const url = "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(whatsappPreview.textContent);
+                const opened = window.open(url, "_blank", "noopener,noreferrer");
+                if (!opened) {
+                    showToast("Açılır pencere engellendi. 'Kopyala' ile mesajı alıp WhatsApp'a yapıştırabilirsiniz.", "info");
+                } else {
+                    showToast("WhatsApp randevu ekranı açıldı.", "success");
+                }
+            });
+
+            document.getElementById("clearFormBtn").addEventListener("click", function () {
+                appointmentForm.reset();
+                appDate.value = getTodayIso();
+                errName.classList.add("hidden");
+                errPhone.classList.add("hidden");
+                errDate.classList.add("hidden");
+                refreshPreview();
+                showToast("Form alanları temizlendi.", "info");
+            });
+
+            /* Panoya Kopyalama */
+            document.getElementById("copyMsgBtn").addEventListener("click", function () {
+                try {
+                    const tempArea = document.createElement("textarea");
+                    tempArea.value = whatsappPreview.textContent;
+                    tempArea.setAttribute("readonly", "");
+                    tempArea.style.position = "fixed";
+                    tempArea.style.left = "-9999px";
+                    document.body.appendChild(tempArea);
+                    tempArea.select();
+                    const copied = document.execCommand("copy");
+                    document.body.removeChild(tempArea);
+                    showToast(copied ? "WhatsApp mesajı kopyalandı." : "Kopyalama başarısız oldu.", copied ? "success" : "error");
+                } catch (err) {
+                    showToast("Kopyalama desteklenmiyor.", "error");
+                }
+            });
+
+            /* Uzmanlık Kartından Hızlı Konu Seçimi */
+            document.querySelectorAll(".pick-service-btn").forEach(function (button) {
+                button.addEventListener("click", function () {
+                    const selectedService = button.getAttribute("data-service");
+                    if (selectedService) {
+                        serviceType.value = selectedService;
+                        refreshPreview();
+                        document.getElementById("randevu").scrollIntoView({ behavior: "smooth" });
+                        showToast('"' + selectedService + '" seçildi.', "info");
+                    }
+                });
+            });
+
+            [patientName, patientPhone, serviceType, appDate, appTime, notes].forEach(function (field) {
+                field.addEventListener("input", refreshPreview);
+                field.addEventListener("change", refreshPreview);
+            });
+
+            function getTodayIso() {
+                const now = new Date();
+                return (
+                    now.getFullYear() +
+                    "-" +
+                    String(now.getMonth() + 1).padStart(2, "0") +
+                    "-" +
+                    String(now.getDate()).padStart(2, "0")
+                );
+            }
+
+            window.addEventListener("DOMContentLoaded", function () {
+                try {
+                    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+                    setTheme(saved || "dark");
+                } catch (err) {
+                    setTheme("dark");
+                }
+
+                const todayIso = getTodayIso();
+                appDate.setAttribute("min", todayIso);
+                appDate.value = todayIso;
+                refreshPreview();
+            });
+        })();
+    </script>
+</body>
+</html>
